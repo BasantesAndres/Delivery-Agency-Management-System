@@ -1,0 +1,90 @@
+/* Fondo suave y tipografía general */
+body {
+  background: #f5f7fb;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Navbar con sombra ligera */
+.navbar {
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+}
+
+/* Cards redondeadas y con sombra */
+.card {
+  border-radius: 1rem;
+  border: none;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+/* Títulos principales */
+h1.h4, .page-title {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Tablas más elegantes */
+.table thead th {
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+  border-bottom-width: 1px;
+}
+
+.table tbody tr:hover {
+  background-color: #f3f4ff;
+}
+
+/* Badges de status personalizados */
+.status-badge {
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.status-pending {
+  background: #fff7e6;
+  color: #b06500;
+}
+
+.status-intransit {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.status-delivered {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-onhold {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-outfordelivery {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+/* Chips de fechas */
+.date-chip {
+  border-radius: 999px;
+  background: #eef2ff;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+  color: #4b5563;
+}
+
+/* Botones pequeños más "clean" */
+.btn-outline-danger.btn-sm {
+  border-radius: 999px;
+}
+
+/* KPI badges del dashboard */
+.badge-kpi {
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem;
+  font-size: 0.75rem;
+}

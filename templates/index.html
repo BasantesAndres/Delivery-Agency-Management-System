@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Delivery Agency{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-body">
+        <h1 class="h3 mb-2 page-title">Delivery Agency Management System</h1>
+        <p class="text-muted mb-0">
+          Full-stack web application to manage customers, couriers, statuses, deliveries and packages,
+          using a MySQL relational database, a RESTful API built with Flask-SQLAlchemy,
+          and a Bootstrap-based graphical user interface.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-body">
+        <p class="text-muted mb-1">Customers</p>
+        <h2 class="h3 mb-0">{{ customer_count }}</h2>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-body">
+        <p class="text-muted mb-1">Couriers</p>
+        <h2 class="h3 mb-0">{{ courier_count }}</h2>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-body">
+        <p class="text-muted mb-1">Deliveries</p>
+        <h2 class="h3 mb-0">{{ delivery_count }}</h2>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-body">
+        <p class="text-muted mb-1">Packages</p>
+        <h2 class="h3 mb-0">{{ package_count }}</h2>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Data Management</h2>
+        <ul class="mb-0">
+          <li>Register and manage customers, couriers, statuses, deliveries and packages.</li>
+          <li>Guarantee referential integrity through foreign keys in MySQL.</li>
+          <li>Visualize information in structured tables with CRUD operations.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h5 mb-3">REST API</h2>
+        <p class="mb-2">
+          JSON-based endpoints for programmatic access:
+        </p>
+        <ul class="mb-0">
+          <li><code>/api/customers</code></li>
+          <li><code>/api/statuses</code></li>
+          <li><code>/api/couriers</code></li>
+          <li><code>/api/deliveries</code></li>
+          <li><code>/api/packages</code></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

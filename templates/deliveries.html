@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}Deliveries - Delivery Agency{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-8 mb-4">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h1 class="h4 mb-0">Deliveries</h1>
+          <span class="badge bg-secondary badge-kpi">Total: {{ deliveries|length }}</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-striped table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>ID</th>
+                <th>Courier</th>
+                <th>Status</th>
+                <th>Notes</th>
+                <th>Request Date</th>
+                <th>Delivery Date</th>
+                <th class="text-center">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for d in deliveries %}
+              <tr>
+                <td>
+                  <span class="badge bg-primary">{{ d.DeliveryID }}</span>
+                </td>
+
+                <!-- Courier: mostramos nombre + ID -->
+                <td>
+                  {% for c in couriers %}
+                    {% if c.CourierID == d.CourierID %}
+                      {{ c.FirstName }} {{ c.LastName }} <small class="text-muted">({{ c.CourierID }})</small>
+                    {% endif %}
+                  {% endfor %}
+                </td>
+
+                <!-- Status con badge de color -->
+                <td>
+                  {% for s in statuses %}
+                    {% if s.StatusID == d.StatusID %}
+                      {% set cls = "status-badge " %}
+                      {% set name = s.StatusName|lower %}
+                      {% if name == "pending" %}
+                        {% set cls = cls + "status-pending" %}
+                      {% elif name == "intransit" or name == "in transit" %}
+                        {% set cls = cls + "status-intransit" %}
+                      {% elif name == "delivered" %}
+                        {% set cls = cls + "status-delivered" %}
+                      {% elif name == "onhold" or name == "on hold" %}
+                        {% set cls = cls + "status-onhold" %}
+                      {% elif name == "outfordelivery" or name == "out for delivery" %}
+                        {% set cls = cls + "status-outfordelivery" %}
+                      {% else %}
+                        {% set cls = cls + "bg-light text-muted" %}
+                      {% endif %}
+                      <span class="{{ cls }}">{{ s.StatusName }}</span>
+                    {% endif %}
+                  {% endfor %}
+                </td>
+
+                <td>{{ d.Notes or "-" }}</td>
+
+                <!-- Fechas con chip -->
+                <td>
+                  {% if d.RequestDate %}
+                    <span class="date-chip">{{ d.RequestDate }}</span>
+                  {% else %}
+                    -
+                  {% endif %}
+                </td>
+                <td>
+                  {% if d.DeliveryDate %}
+                    <span class="date-chip">{{ d.DeliveryDate }}</span>
+                  {% else %}
+                    <span class="text-muted">Pending</span>
+                  {% endif %}
+                </td>
+
+                <td class="text-center">
+                  <form method="post"
+                        action="{{ url_for('deliveries_delete', delivery_id=d.DeliveryID) }}"
+                        class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                            onclick="return confirm('Delete this delivery?');">
+                      Delete
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Add delivery</h2>
+        <form method="post" action="{{ url_for('deliveries_create') }}">
+          <div class="mb-2">
+            <label class="form-label">ID</label>
+            <input type="text" name="DeliveryID" class="form-control form-control-sm" required>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Courier</label>
+            <select name="CourierID" class="form-select form-select-sm">
+              {% for c in couriers %}
+                <option value="{{ c.CourierID }}">{{ c.CourierID }} - {{ c.FirstName }} {{ c.LastName }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Status</label>
+            <select name="StatusID" class="form-select form-select-sm">
+              {% for s in statuses %}
+                <option value="{{ s.StatusID }}">{{ s.StatusID }} - {{ s.StatusName }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Notes</label>
+            <input type="text" name="Notes" class="form-control form-control-sm" placeholder="Optional">
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Request Date</label>
+            <input type="date" name="RequestDate" class="form-control form-control-sm" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Delivery Date (optional)</label>
+            <input type="date" name="DeliveryDate" class="form-control form-control-sm">
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 btn-sm">Create</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

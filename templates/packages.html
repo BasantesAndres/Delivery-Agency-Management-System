@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Packages - Delivery Agency{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-8 mb-4">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h1 class="h4 mb-0">Packages</h1>
+          <span class="badge bg-secondary badge-kpi">Total: {{ packages|length }}</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-striped table-hover align-middle mb-0">
+            <thead class="table-light">
+            <tr>
+              <th>ID</th>
+              <th>Sender</th>
+              <th>Recipient</th>
+              <th>Delivery</th>
+              <th>Weight (kg)</th>
+              <th>Dimensions</th>
+              <th>Category</th>
+              <th class="text-center">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for p in packages %}
+              <tr>
+                <td><span class="badge bg-primary">{{ p.PackageID }}</span></td>
+
+                <td>
+                  {% for c in customers %}
+                    {% if c.CustomerID == p.SenderID %}
+                      {{ c.FirstName }} {{ c.LastName }} <small class="text-muted">({{ c.CustomerID }})</small>
+                    {% endif %}
+                  {% endfor %}
+                </td>
+
+                <td>
+                  {% for c in customers %}
+                    {% if c.CustomerID == p.RecipientID %}
+                      {{ c.FirstName }} {{ c.LastName }} <small class="text-muted">({{ c.CustomerID }})</small>
+                    {% endif %}
+                  {% endfor %}
+                </td>
+
+                <td>{{ p.DeliveryID }}</td>
+                <td>{{ p.Weight }}</td>
+                <td>{{ p.Dimensions }}</td>
+                <td>{{ p.Category }}</td>
+                <td class="text-center">
+                  <form method="post"
+                        action="{{ url_for('packages_delete', package_id=p.PackageID) }}"
+                        class="d-inline">
+                    <button type="submit"
+                            class="btn btn-sm btn-outline-danger"
+                            onclick="return confirm('Delete this package?');">
+                      Delete
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Add package</h2>
+        <form method="post" action="{{ url_for('packages_create') }}">
+          <div class="mb-2">
+            <label class="form-label">ID</label>
+            <input type="text" name="PackageID" class="form-control form-control-sm" required>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Sender</label>
+            <select name="SenderID" class="form-select form-select-sm">
+              {% for c in customers %}
+                <option value="{{ c.CustomerID }}">{{ c.CustomerID }} - {{ c.FirstName }} {{ c.LastName }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Recipient</label>
+            <select name="RecipientID" class="form-select form-select-sm">
+              {% for c in customers %}
+                <option value="{{ c.CustomerID }}">{{ c.CustomerID }} - {{ c.FirstName }} {{ c.LastName }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Delivery</label>
+            <select name="DeliveryID" class="form-select form-select-sm">
+              {% for d in deliveries %}
+                <option value="{{ d.DeliveryID }}">{{ d.DeliveryID }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Weight (kg)</label>
+            <input type="number" step="0.01" name="Weight" class="form-control form-control-sm" required>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Dimensions</label>
+            <input type="text" name="Dimensions" class="form-control form-control-sm" placeholder="e.g. 30x20x15" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Category</label>
+            <input type="text" name="Category" class="form-control form-control-sm" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 btn-sm">Create</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

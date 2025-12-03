@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Couriers - Delivery Agency{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-8 mb-4">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h1 class="h4 mb-0">Couriers</h1>
+          <span class="badge bg-secondary badge-kpi">Total: {{ couriers|length }}</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-striped table-hover align-middle mb-0">
+            <thead class="table-light">
+            <tr>
+              <th>ID</th>
+              <th>Full name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Vehicle</th>
+              <th class="text-center">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for c in couriers %}
+              <tr>
+                <td><span class="badge bg-primary">{{ c.CourierID }}</span></td>
+                <td>{{ c.FirstName }} {{ c.LastName }}</td>
+                <td>{{ c.Email }}</td>
+                <td>{{ c.Phone }}</td>
+                <td>{{ c.VehicleType or '-' }}</td>
+                <td class="text-center">
+                  <form method="post"
+                        action="{{ url_for('couriers_delete', courier_id=c.CourierID) }}"
+                        class="d-inline">
+                    <button type="submit"
+                            class="btn btn-sm btn-outline-danger"
+                            onclick="return confirm('Delete this courier?');">
+                      Delete
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Add courier</h2>
+        <form method="post" action="{{ url_for('couriers_create') }}">
+          <div class="mb-2">
+            <label class="form-label">ID</label>
+            <input type="text" name="CourierID" class="form-control form-control-sm" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">First name</label>
+            <input type="text" name="FirstName" class="form-control form-control-sm" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Last name</label>
+            <input type="text" name="LastName" class="form-control form-control-sm" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Email</label>
+            <input type="email" name="Email" class="form-control form-control-sm" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Phone</label>
+            <input type="text" name="Phone" class="form-control form-control-sm" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Vehicle type</label>
+            <input type="text" name="VehicleType" class="form-control form-control-sm" placeholder="Car, bike, van...">
+          </div>
+          <button type="submit" class="btn btn-primary w-100 btn-sm">Create</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

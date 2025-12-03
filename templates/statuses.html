@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Statuses - Delivery Agency{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-8 mb-4">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h1 class="h4 mb-0">Statuses</h1>
+          <span class="badge bg-secondary badge-kpi">Total: {{ statuses|length }}</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-striped table-hover align-middle mb-0">
+            <thead class="table-light">
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Active</th>
+              <th>Description</th>
+              <th class="text-center">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for s in statuses %}
+              <tr>
+                <td><span class="badge bg-primary">{{ s.StatusID }}</span></td>
+                <td>{{ s.StatusName }}</td>
+                <td>{{ s.IsActive }}</td>
+                <td>{{ s.Description }}</td>
+                <td class="text-center">
+                  <form method="post"
+                        action="{{ url_for('statuses_delete', status_id=s.StatusID) }}"
+                        class="d-inline">
+                    <button type="submit"
+                            class="btn btn-sm btn-outline-danger"
+                            onclick="return confirm('Delete this status?');">
+                      Delete
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Add status</h2>
+        <form method="post" action="{{ url_for('statuses_create') }}">
+          <div class="mb-2">
+            <label class="form-label">ID</label>
+            <input type="text" name="StatusID" class="form-control form-control-sm" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Name</label>
+            <input type="text" name="StatusName" class="form-control form-control-sm" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Is active</label>
+            <input type="text" name="IsActive" class="form-control form-control-sm" value="true">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <input type="text" name="Description" class="form-control form-control-sm" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 btn-sm">Create</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
