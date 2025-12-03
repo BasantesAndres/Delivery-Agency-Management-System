@@ -1,0 +1,70 @@
+# 📦 Delivery Agency Management System
+
+**Author:** Andres Basantes  
+**Course:** Data Bases – Universidad Yachay Tech  
+
+---
+
+## 🧠 Case Study – What problem are we solving?
+
+Many delivery agencies still manage information with **manual records** or very simple tools.  
+This causes:
+
+- ❌ Delays and lost packages  
+- ❌ No clear tracking of **who sent**, **who delivers**, **who receives**  
+- ❌ No global view of how the business is working  
+
+This project implements a complete system for a **Delivery Agency**, including:
+
+- A **relational database** in MySQL  
+- A **REST API** in Flask (JSON)  
+- A **web GUI** built with Flask templates + Bootstrap  
+- A **Dockerized** setup to run everything easily
+
+---
+
+## 🧱 Main Features
+
+- 🗄️ **Relational database** `DeliveryAgencyDB` with 5 tables:
+  - `Customer` – senders & recipients  
+  - `Courier` – delivery staff  
+  - `Status` – catalog of delivery states  
+  - `Delivery` – each delivery event  
+  - `Package` – each package, linked to a delivery  
+
+- 🌐 **REST API** with full CRUD for all entities:
+  - `/api/customers`
+  - `/api/couriers`
+  - `/api/statuses`
+  - `/api/deliveries`
+  - `/api/packages`
+
+- 🖥️ **Web GUI (HTML + Bootstrap)**:
+  - Dashboard with KPIs (counts of customers, couriers, deliveries, packages)  
+  - Tables + forms for all entities (create / delete)  
+
+- 🐳 **Docker + docker-compose**:
+  - One container for MySQL (`delivery_db`)  
+  - One container for Flask API + GUI (`delivery_api`)  
+
+---
+
+## 🗂️ Project Structure
+
+```text
+DeliveryAgencyProject/
+├─ app.py
+├─ init_db.sql
+├─ requirements.txt
+├─ Dockerfile
+├─ docker-compose.yml
+├─ templates/
+│  ├─ base.html
+│  ├─ index.html
+│  ├─ customers.html
+│  ├─ couriers.html
+│  ├─ statuses.html
+│  ├─ deliveries.html
+│  └─ packages.html
+└─ static/
+   └─ style.css
